@@ -318,9 +318,12 @@ export default function OutlineEditor({
           left cluster [× title ✎] that only takes the width it needs, and a
           right-aligned cluster [view controls][status][multi-root][publicity].
           The title is NOT a full-width click target, so a click aimed at the
-          view controls from the other layout never opens title editing. */}
-      <header className="anim-header flex h-12 shrink-0 items-center justify-between gap-3 border-b border-slate-200 bg-white px-3 md:px-6">
-        <div className="flex min-w-0 items-center gap-2">
+          view controls from the other layout never opens title editing.
+          Narrow screens: the title gives way first (down to min-w-20, so back
+          stays whole), then the save status; the controls never shrink. The
+          right cluster is `contents` so all of them share one flex line. */}
+      <header className="anim-header flex h-12 shrink-0 items-center gap-2 border-b border-slate-200 bg-white px-3 text-xs md:gap-3 md:px-6">
+        <div className="mr-auto flex min-w-20 shrink-[999] items-center gap-2">
         {!embed && (
           <Link
             href="/notes"
@@ -373,7 +376,7 @@ export default function OutlineEditor({
           </button>
         )}
         </div>
-        <div className="flex shrink-0 items-center gap-2 text-xs md:gap-3">
+        <div className="contents">
         {onLayoutChange && (
           <ViewControls
             layout={layout ?? "outline"}
