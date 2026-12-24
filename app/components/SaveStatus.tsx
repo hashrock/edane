@@ -28,11 +28,11 @@ export default function SaveStatus({ statusRef, failure, onRetry }: Props) {
       <span
         ref={statusRef}
         data-testid="save-status"
-        className={failure ? "hidden" : "text-slate-600"}
+        className={failure ? "hidden" : "truncate text-slate-600"}
       />
       {failure && (
         <>
-          <span className="font-medium text-rose-600">{t("statusSaveFailed")}</span>
+          <span className="truncate font-medium text-rose-600">{t("statusSaveFailed")}</span>
           <span
             data-testid="save-failure-reason"
             title={t(SAVE_FAILURE_MESSAGE[failure])}
@@ -44,7 +44,7 @@ export default function SaveStatus({ statusRef, failure, onRetry }: Props) {
             type="button"
             data-testid="save-retry"
             onClick={onRetry}
-            className="rounded-md border border-rose-300 bg-white px-2 py-0.5 font-medium text-rose-700 hover:bg-rose-50"
+            className="shrink-0 rounded-md border border-rose-300 bg-white px-2 py-0.5 font-medium text-rose-700 hover:bg-rose-50"
           >
             {t("saveRetry")}
           </button>

@@ -89,10 +89,11 @@ export default memo(function ViewControls({ layout, onLayoutChange, zoom, pageMo
             popoverTarget={menu.popId}
             data-testid="view-layout-trigger"
             style={menu.triggerStyle}
+            aria-label={t(current.label)}
             className="flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1 text-xs font-medium text-slate-600 hover:bg-slate-100"
           >
             <span className="text-slate-500">{current.icon}</span>
-            {t(current.label)}
+            <span className="hidden md:inline">{t(current.label)}</span>
             <span
               className={`text-xs text-slate-500 transition-transform ${
                 menu.open ? "rotate-180" : ""
@@ -142,7 +143,7 @@ export default memo(function ViewControls({ layout, onLayoutChange, zoom, pageMo
             title={zoomDisabledTitle ?? t("zoomOut")}
             disabled={!zoom}
             onClick={zoom?.onZoomOut}
-            className={zoomButton}
+            className={`${zoomButton} max-md:hidden`}
           >
             −
           </button>
@@ -152,7 +153,7 @@ export default memo(function ViewControls({ layout, onLayoutChange, zoom, pageMo
             title={zoomDisabledTitle ?? t("zoomReset")}
             disabled={!zoom}
             onClick={zoom?.onReset}
-            className="w-10 rounded-lg px-1 py-1 text-center text-xs tabular-nums text-slate-600 hover:bg-slate-100 disabled:text-slate-300 disabled:hover:bg-transparent"
+            className="w-10 rounded-lg px-1 py-1 text-center max-md:hidden text-xs tabular-nums text-slate-600 hover:bg-slate-100 disabled:text-slate-300 disabled:hover:bg-transparent"
           >
             {zoom ? `${zoom.percent}%` : "—"}
           </button>
@@ -162,7 +163,7 @@ export default memo(function ViewControls({ layout, onLayoutChange, zoom, pageMo
             title={zoomDisabledTitle ?? t("zoomIn")}
             disabled={!zoom}
             onClick={zoom?.onZoomIn}
-            className={zoomButton}
+            className={`${zoomButton} max-md:hidden`}
           >
             +
           </button>
@@ -199,6 +200,7 @@ export default memo(function ViewControls({ layout, onLayoutChange, zoom, pageMo
             type="button"
             data-testid="view-pages"
             title={t("pageModeHint")}
+            aria-label={t("pageMode")}
             aria-pressed={pageMode.active}
             onClick={pageMode.toggle}
             className={`flex h-6 items-center gap-1 whitespace-nowrap rounded-lg px-1.5 text-xs hover:bg-slate-100 ${

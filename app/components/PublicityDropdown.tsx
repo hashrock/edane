@@ -64,7 +64,8 @@ export default function PublicityDropdown({
         ref={menu.triggerRef}
         popoverTarget={menu.popId}
         style={menu.triggerStyle}
-        className="flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50"
+        aria-label={isPublic ? t("publicLabel") : t("privateLabel")}
+        className="flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-50"
       >
         <span className="text-slate-500">
           {isPublic ? (
@@ -73,7 +74,9 @@ export default function PublicityDropdown({
             <LockIcon width="15" height="15" />
           )}
         </span>
-        {isPublic ? t("publicLabel") : t("privateLabel")}
+        <span className="hidden md:inline">
+          {isPublic ? t("publicLabel") : t("privateLabel")}
+        </span>
         <span
           className={`text-xs text-slate-500 transition-transform ${
             menu.open ? "rotate-180" : ""
